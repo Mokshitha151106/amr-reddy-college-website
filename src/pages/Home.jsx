@@ -1,0 +1,95 @@
+import React, { useState } from "react";
+
+function Home() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const sidebarItems = [
+    { title: "History", text: "20+ years of service in technical and pharmacy education for rural and regional students." },
+    { title: "Vision & Mission", text: "To provide quality technical education and empower students for industry and society." },
+    { title: "College Life", text: "Vibrant campus with cultural events, sports, and student clubs." },
+    { title: "Infrastructure", text: "Modern labs, library, seminar halls, and transport facilities." },
+    { title: "Society & Governance", text: "Managed by A.M. Reddy Educational Society with Chairman Sri. Atluri Srinivasa Reddy." },
+    { title: "Accreditation (NAAC/NBA)", text: "Institution is committed to NAAC and NBA accreditation standards for quality education." },
+  ];
+
+  return (
+    <main className="main">
+      <h2 className="section-heading">
+        Welcome to Atluri Mallikarjuna Reddy Memorial College of Engineering and Technology
+      </h2>
+
+      <p style={{ textAlign: "center", fontSize: "18px", maxWidth: "850px", margin: "0 auto 30px" }}>
+        Established under A.M. Reddy Educational Society, we offer Engineering, Polytechnic (Diploma),
+        and Pharmacy programs with modern labs, experienced faculty, and vibrant campus life.
+      </p>
+
+      <div style={{ textAlign: "center", marginBottom: "30px" }}>
+        <button className="sidebar-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
+          {sidebarOpen ? "Close More Info" : "More About College"}
+        </button>
+      </div>
+
+      {sidebarOpen && (
+        <div className="sidebar-drawer">
+          <h3>Explore More</h3>
+          <ul>
+            {sidebarItems.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}:</strong> {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="principals-container">
+        <article className="card">
+          <h3>Engineering Programs</h3>
+          <p>B.Tech in CSE, ECE, EEE, Mechanical, and Civil with advanced labs and placement training.</p>
+        </article>
+        <article className="card">
+          <h3>Polytechnic (Diploma)</h3>
+          <p>Hands-on diploma programs building strong technical foundations for industry.</p>
+        </article>
+        <article className="card">
+          <h3>Pharmacy Programs</h3>
+          <p>B.Pharm and Pharm.D with dedicated pharmaceutics and pharmacology labs.</p>
+        </article>
+      </div>
+
+      <div className="center-table-section">
+        <h2 className="section-heading">Campus Facilities</h2>
+        <table className="mild-table">
+          <tbody>
+            <tr><td className="mild-role">Labs:</td><td>Modern engineering, pharmacy, and computer laboratories</td></tr>
+            <tr><td className="mild-role">Library:</td><td>Digital and reference library with e-resources</td></tr>
+            <tr><td className="mild-role">Sports:</td><td>Cricket, Throwball, Volleyball, and more</td></tr>
+            <tr><td className="mild-role">Campus Life:</td><td>Cultural festivals, events, and student clubs</td></tr>
+          </tbody>
+        </table>
+
+        <h2 className="section-heading">Quick Stats</h2>
+        <table className="mild-table">
+          <tbody>
+            <tr><td className="mild-role">Established:</td><td>20+ Years</td></tr>
+            <tr><td className="mild-role">Programs:</td><td>Engineering, Diploma, Pharmacy</td></tr>
+            <tr><td className="mild-role">Placements:</td><td>IT, Core Engineering, Healthcare, Pharma</td></tr>
+            <tr><td className="mild-role">Location:</td><td>Narasaraopet, Palnadu District, AP</td></tr>
+          </tbody>
+        </table>
+
+        <h2 className="section-heading">Placements</h2>
+        <p style={{ textAlign: "center", fontSize: "16px", maxWidth: "700px", margin: "0 auto 30px" }}>
+          Students are placed in IT, core engineering, healthcare, and pharmaceutical companies across India.
+        </p>
+
+        <h2 className="section-heading">Quick Contact</h2>
+        <p style={{ textAlign: "center", fontSize: "16px" }}>
+          Phone: 08647-247190 | Email: principal.amreddyengineering@gmail.com
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export default Home;
