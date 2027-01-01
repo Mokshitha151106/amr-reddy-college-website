@@ -13,7 +13,7 @@ function Header() {
   useEffect(() => {
     const el = titleRef.current;
     if (!el) return;
-    const fullText = "A.M. Reddy Memorial College of Engineering and Technology";
+    const fullText = "Atluri Mastan Reddy Educational Society";
     el.textContent = "";
     let i = 0;
     const id = setInterval(() => {
