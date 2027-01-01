@@ -32,6 +32,54 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Top Autonomous Updates Bar */
+.updates-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #001026, #003366, #001026);
+  border-bottom: 1px solid #ffd700;
+  padding: 8px 16px;
+  font-size: 15px;
+  color: #ffffff;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 600;
+}
+
+.updates-badge {
+  background: #ffd700;
+  color: #001026 !important;
+  font-weight: 900;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 14px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+}
+
+.updates-text {
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+/* Distinct AUTONOMOUS logo strip under college title */
+.autonomous-badge-large {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffd700, #ffae00);
+  color: #001026 !important;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 8px;
+  letter-spacing: 1.2px;
+  margin-top: 6px;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+}
+
+/* Navbar */
 .navbar {
   display: flex;
   justify-content: center;
@@ -56,6 +104,7 @@ html {
   text-decoration: underline;
 }
 
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
@@ -108,6 +157,7 @@ html {
   50% { opacity: 0.2; }
 }
 
+/* Main */
 .main {
   max-width: 1200px;
   margin: 15px auto 50px;
@@ -123,6 +173,7 @@ html {
   letter-spacing: 1px;
 }
 
+/* Leadership & Principals Rows */
 .leadership-container,
 .principals-container {
   display: flex;
@@ -176,6 +227,7 @@ html {
   color: #00ffff;
 }
 
+/* Tables */
 .center-table-section {
   width: 100%;
   text-align: center;
@@ -208,6 +260,7 @@ html {
   width: 300px;
 }
 
+/* Map */
 .map-section {
   width: 100%;
   margin-bottom: 30px;
@@ -222,6 +275,7 @@ html {
   display: block;
 }
 
+/* Footer */
 .footer {
   text-align: center;
   color: #e2e8f0;
@@ -230,7 +284,60 @@ html {
   line-height: 1.8;
 }
 
-/* Chatbot styles */
+/* ERP Portal Boxes */
+.portal-box {
+  background: rgba(0, 15, 35, 0.45);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 650px;
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+.portal-box input,
+.portal-box select,
+.portal-box textarea {
+  width: 90%;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ffd700;
+  background: rgba(0, 15, 35, 0.8);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.portal-box button {
+  margin-top: 10px;
+  padding: 9px 22px;
+  background: #ffd700;
+  color: #001026;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.portal-box button:hover {
+  background: #ffae00;
+}
+
+.portal-result {
+  margin-top: 18px;
+  padding: 12px;
+  background: rgba(0, 255, 255, 0.1);
+  border: 1px solid #00ffff;
+  border-radius: 8px;
+  text-align: left;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Chatbot Styles */
 .chatbot-wrapper {
   position: fixed;
   bottom: 20px;
@@ -287,6 +394,26 @@ html {
   font-size: 14px;
   margin-top: 10px;
   line-height: 1.5;
+}
+
+/* ERP tables inside dashboards */
+.portal-box table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.portal-box table th,
+.portal-box table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+  text-align: left;
+}
+
+.portal-box table th {
+  color: #00ffff;
+  font-weight: bold;
 }
 
 /* Scroll offset for sticky navbar */
