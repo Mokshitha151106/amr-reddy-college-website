@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -16,20 +16,81 @@ import Faculty from "./pages/Faculty";
 import Management from "./pages/Management";
 import Student from "./pages/Student";
 
+const navigationItems = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+  { to: "/academics", label: "Academics" },
+  { to: "/faculty", label: "Faculty" },
+  { to: "/management", label: "Management" },
+  { to: "/student", label: "Student" },
+  { to: "/achievements", label: "Achievements" },
+  { to: "/sports", label: "Sports" },
+  { to: "/events", label: "Events & Culture" },
+];
+
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("amr-college-theme") || "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("amr-college-theme", theme);
+    } catch {
+      // The selected theme still works when browser storage is unavailable.
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <BrowserRouter>
-      <nav className="navbar">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/contact">Contact</Link>
-        <Link to="/academics">Academics</Link>
-        <Link to="/faculty">Faculty</Link>
-        <Link to="/management">Management</Link>
-        <Link to="/student">Student</Link>
-        <Link to="/achievements">Achievements</Link>
-        <Link to="/sports">Sports</Link>
-        <Link to="/events">Events &amp; Culture</Link>
+      <nav className={`navbar${menuOpen ? " navbar-open" : ""}`} aria-label="Main navigation">
+        <button
+          className="mobile-menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="menu-toggle-icon" aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
+          <span className="menu-toggle-label">{menuOpen ? "Close" : "Menu"}</span>
+        </button>
+
+        <div className="navbar-links" id="primary-navigation">
+          {navigationItems.map((item) => (
+            <Link key={item.to} to={item.to} onClick={closeMenu}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        >
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+          <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+        </button>
       </nav>
 
       <Header />
