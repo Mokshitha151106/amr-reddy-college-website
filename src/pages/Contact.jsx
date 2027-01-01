@@ -86,6 +86,25 @@ function Contact() {
         </table>
       </div>
 
+      <section id="bus-stand-directions" className="map-section" style={{ marginTop: "36px" }}>
+        <h2 className="section-heading">Directions from Narasaraopet Bus Stand</h2>
+        <p style={{ textAlign: "center", maxWidth: "700px", margin: "0 auto 18px" }}>
+          Get directions to A.M. Reddy Memorial College of Engineering and Technology from Narasaraopet Bus Stand.
+        </p>
+        <iframe
+          src="https://www.google.com/maps?output=embed&saddr=Narasaraopet+Bus+Stand&daddr=A.M.+Reddy+Memorial+College+of+Engineering+and+Technology,+Narasaraopet"
+          title="Google Maps directions from Narasaraopet Bus Stand to A.M. Reddy College"
+          loading="lazy"
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+        <p style={{ textAlign: "center", marginTop: "16px" }}>
+          <a href="https://www.google.com/maps/dir/?api=1&origin=Narasaraopet%20Bus%20Stand&destination=A.M.%20Reddy%20Memorial%20College%20of%20Engineering%20and%20Technology%2C%20Narasaraopet&travelmode=driving" target="_blank" rel="noopener noreferrer">
+            Open Directions in Google Maps
+          </a>
+        </p>
+      </section>
+
       <div className="map-section">
         <h2 className="section-heading">Find Us on the Map</h2>
         <iframe
