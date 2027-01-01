@@ -60,38 +60,21 @@ function App() {
 
   return (
     <BrowserRouter>
-      <nav className={`navbar${menuOpen ? " navbar-open" : ""}`} aria-label="Main navigation">
-        <button
-          className="mobile-menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={menuOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span className="menu-toggle-icon" aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
-          <span className="menu-toggle-label">{menuOpen ? "Close" : "Menu"}</span>
-        </button>
-
-        <div className="navbar-links" id="primary-navigation">
-          {navigationItems.map((item) => (
-            <Link key={item.to} to={item.to} onClick={closeMenu}>
-              {item.label}
-            </Link>
-          ))}
+      <aside className={`side-navigation${menuOpen ? " side-navigation-open" : ""}`} aria-label="College quick links">
+        <div className="side-contact-icons" aria-label="Contact options">
+          <a className="side-icon-link" href="tel:+919550254554" aria-label="Call college" title="Call college">☎</a>
+          <a className="side-icon-link whatsapp-icon" href="https://wa.me/919550254554" target="_blank" rel="noreferrer" aria-label="WhatsApp college" title="WhatsApp college">◉</a>
         </div>
-
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-        >
-          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
-          <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+        <button className="side-menu-toggle" type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(open => !open)}>
+          <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span><span className="menu-toggle-label">{menuOpen ? "Close" : "Menu"}</span>
         </button>
-      </nav>
+        <nav className="side-menu-links" id="primary-navigation" aria-label="Main navigation">
+          {navigationItems.map(item => <Link key={item.to} to={item.to} onClick={closeMenu}>{item.label}</Link>)}
+        </nav>
+        <button className="side-theme-toggle" type="button" onClick={() => setTheme(current => current === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span><span>{theme === "dark" ? "Light" : "Dark"}</span>
+        </button>
+      </aside>
 
       <Header />
 
