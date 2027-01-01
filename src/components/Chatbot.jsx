@@ -69,19 +69,6 @@ function Chatbot() {
   const [typing, setTyping] = useState(false);
   const chatEndRef = useRef(null);
 
-  const quickTopics = [
-    "Principals",
-    "Management",
-    "Courses",
-    "Admissions",
-    "Results",
-    "Fee Receipt",
-    "Sports",
-    "Events",
-    "Address",
-    "Contact",
-  ];
-
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, typing, open]);
@@ -174,28 +161,6 @@ function Chatbot() {
         >
           <div style={{ marginBottom: "8px" }}>
             <h4 style={{ margin: 0 }}>🎓 College Bot 🤖</h4>
-          </div>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "5px", marginBottom: "8px" }}>
-            {quickTopics.map((t) => (
-              <button
-                key={t}
-                onClick={() => handleSend(t)}
-                style={{
-                  width: "auto",
-                  margin: 0,
-                  padding: "3px 8px",
-                  fontSize: "12px",
-                  background: "rgba(255,215,0,0.15)",
-                  border: "1px solid #ffd700",
-                  color: "#ffd700",
-                  borderRadius: "12px",
-                  cursor: "pointer",
-                }}
-              >
-                {t}
-              </button>
-            ))}
           </div>
 
           <div
