@@ -1,149 +1,50 @@
-import React, { useState, useEffect } from "react";
-import { studentLogin, getStudentByRoll } from "../services/api";
+import React, { useMemo, useState } from "react";
+
+const demoStudents = [
+  { roll_no: "DEMO24CSE001", name: "Aarav Kumar", branch: "CSE", current_year: "1st Year", current_sem: "1-2", section: "A", cgpa: "8.4", attendance: "92%", status: "Active" },
+  { roll_no: "DEMO23CSE014", name: "Ananya Rao", branch: "CSE", current_year: "2nd Year", current_sem: "3-2", section: "A", cgpa: "8.7", attendance: "94%", status: "Active" },
+  { roll_no: "DEMO22ECE008", name: "Sai Teja", branch: "ECE", current_year: "3rd Year", current_sem: "5-2", section: "B", cgpa: "8.1", attendance: "89%", status: "Active" },
+  { roll_no: "DEMO21CSE022", name: "Priya Sri", branch: "CSE", current_year: "4th Year", current_sem: "7-2", section: "A", cgpa: "8.9", attendance: "96%", status: "Active" },
+];
 
 function Student() {
+  const [year, setYear] = useState("All Years");
   const [roll, setRoll] = useState("");
-  const [dob, setDob] = useState("");
-  const [data, setData] = useState(null);
-  const [error, setError] = useState("");
-  const [quickRoll, setQuickRoll] = useState("");
-
-  const handleLogin = async () => {
-    if (!roll.trim() || !dob.trim()) return alert("Enter Roll No and DOB (DD-MM-YYYY)");
-    setError("");
-    try {
-      const res = await studentLogin(roll, dob);
-      setData(res);
-    } catch (e) {
-      setError(e.message);
-    }
+  const [selected, setSelected] = useState(null);
+  const students = useMemo(() => demoStudents.filter(s => year === "All Years" || s.current_year === year), [year]);
+  const login = () => {
+    const found = demoStudents.find(s => s.roll_no.toLowerCase() === roll.trim().toLowerCase());
+    setSelected(found || null);
   };
 
-  const handleQuickLookup = async () => {
-    if (!quickRoll.trim()) return;
-    setError("");
-    try {
-      const res = await getStudentByRoll(quickRoll);
-      setData(res);
-    } catch (e) {
-      setError(e.message);
-    }
-  };
-
-  return (
-    <main className="main">
-      <h2 className="section-heading">Student ERP Portal — All Years &amp; Programs</h2>
-
-      {!data ? (
-        <>
-          <div className="portal-box">
-            <h3 style={{ color: "#ffd700", marginTop: 0 }}>🎓 Student Login (Roll No + DOB)</h3>
-            <input
-              type="text"
-              placeholder="Roll Number (e.g. 22A91A0501)"
-              value={roll}
-              onChange={(e) => setRoll(e.target.value)}
-            />
-            <input
-              type="text"
-              placeholder="DOB (DD-MM-YYYY e.g. 15-08-2004)"
-              value={dob}
-              onChange={(e) => setDob(e.target.value)}
-            />
-            <br />
-            <button onClick={handleLogin}>Login &amp; View Full Profile</button>
-            {error && <p style={{ color: "#ff6b6b", marginTop: 10 }}>{error}</p>}
-          </div>
-
-          <div className="portal-box">
-            <h3 style={{ color: "#ffd700", marginTop: 0 }}>🔎 Or Click Roll No to View Instantly</h3>
-            <input
-              type="text"
-              placeholder="Enter Roll No to view all details"
-              value={quickRoll}
-              onChange={(e) => setQuickRoll(e.target.value)}
-            />
-            <br />
-            <button onClick={handleQuickLookup}>View Student Details</button>
-          </div>
-        </>
-      ) : (
-        <div className="portal-box" style={{ textAlign: "left" }}>
-          <h3 style={{ color: "#00ff88", textAlign: "center" }}>
-            ✅ {data.student.name} ({data.student.roll_no})
-          </h3>
-
-          {/* PERSONAL & ACADEMIC DETAILS */}
-          <div className="portal-result">
-            <strong>🎓 Personal &amp; Academic Details:</strong><br />
-            Program: {data.student.program} | Branch: {data.student.branch}<br />
-            Year: {data.student.current_year} | Semester: {data.student.current_sem} | Section: {data.student.section}<br />
-            Batch: {data.student.batch} | Regulation: {data.student.regulation} | Admission No: {data.student.admission_no}<br />
-            DOB: {data.student.dob} | Gender: {data.student.gender} | Blood Group: {data.student.blood_group}<br />
-            Parent/Guardian: {data.student.parent_name} | Phone: {data.student.phone}<br />
-            Email: {data.student.email}<br />
-            Address: {data.student.address}<br />
-            CGPA: {data.student.cgpa} | Attendance: {data.student.attendance} | Backlogs: {data.student.backlogs}<br />
-            Fee Status: {data.student.fee_status} | Hall Ticket: {data.student.hall_ticket}
-          </div>
-
-          {/* MARKS ALL SEMESTERS */}
-          <div className="portal-result">
-            <strong>📚 Semester Marks (All Semesters):</strong><br />
-            {data.marks.length === 0 ? "No marks uploaded yet." :
-              data.marks.map((m, i) => (
-                <div key={i}>
-                  [{m.semester}] {m.subject_code} — {m.subject_name}: Int {m.internal_marks} + Ext {m.external_marks} = <strong>{m.total_marks}</strong> ({m.grade}) [{m.status}]
-                </div>
-              ))
-            }
-          </div>
-
-          {/* ATTENDANCE */}
-          <div className="portal-result">
-            <strong>📊 Attendance:</strong><br />
-            {data.attendance.length === 0 ? "No attendance records." :
-              data.attendance.map((a, i) => (
-                <div key={i}>{a.semester} — {a.subject_name}: {a.attended}/{a.total_classes} ({a.percentage})</div>
-              ))
-            }
-          </div>
-
-          {/* FEES */}
-          <div className="portal-result">
-            <strong>💰 Fee Receipts:</strong><br />
-            {data.fees.length === 0 ? "No fee receipts." :
-              data.fees.map((f, i) => (
-                <div key={i}>Receipt {f.receipt_no} — {f.fee_type}: {f.amount} ({f.paid_date}) {f.status}</div>
-              ))
-            }
-          </div>
-
-          {/* TIMETABLE */}
-          <div className="portal-result">
-            <strong>🗓 Timetable ({data.student.branch} — {data.student.current_sem}):</strong><br />
-            {data.timetable.length === 0 ? "No timetable uploaded." :
-              data.timetable.map((t, i) => (
-                <div key={i}>{t.day_name}: {t.period_1} | {t.period_2} | {t.period_3} | {t.period_4}</div>
-              ))
-            }
-          </div>
-
-          {/* STUDY MATERIALS */}
-          <div className="portal-result">
-            <strong>📖 Study Materials:</strong><br />
-            {data.materials.length === 0 ? "No materials uploaded yet." :
-              data.materials.map((m, i) => (
-                <div key={i}>{m.subject_name} — {m.title} ({m.link_or_path}) by {m.uploaded_by}</div>
-              ))
-            }
-          </div>
-
-          <button onClick={() => setData(null)} style={{ marginTop: 15 }}>Logout / Search Another</button>
-        </div>
-      )}
-    </main>
-  );
+  return <main className="main">
+    <h2 className="section-heading">Student ERP Portal</h2>
+    <div className="portal-box">
+      <div className="demo-banner">DEMO PREVIEW · Sample records only · Not connected to official college data</div>
+      <h3>🎓 Student login preview</h3>
+      <p>Explore how students from all four years can access their own academic dashboard.</p>
+      <input value={roll} onChange={e => setRoll(e.target.value)} placeholder="Demo roll number (e.g. DEMO24CSE001)" />
+      <button onClick={login}>Open student dashboard</button>
+      {selected && <div className="portal-result">
+        <h3>{selected.name} · {selected.roll_no}</h3>
+        <p>{selected.branch} · {selected.current_year} · Semester {selected.current_sem} · Section {selected.section}</p>
+        <div className="demo-stat-grid"><div><strong>{selected.cgpa}</strong><span>CGPA</span></div><div><strong>{selected.attendance}</strong><span>Attendance</span></div><div><strong>{selected.status}</strong><span>Status</span></div></div>
+        <h4>Academic overview</h4><p>Marks, attendance, timetable, study materials and fee information can appear here after authorised college data is connected.</p>
+        <button onClick={() => setSelected(null)}>Close dashboard</button>
+      </div>}
+      {roll && !selected && <p className="demo-help">Use one of the sample roll numbers listed below.</p>}
+    </div>
+    <div className="portal-box">
+      <h3>Students by academic year</h3>
+      <label htmlFor="demo-year-filter">Filter year </label>
+      <select id="demo-year-filter" value={year} onChange={e => setYear(e.target.value)}>
+        {["All Years","1st Year","2nd Year","3rd Year","4th Year"].map(y => <option key={y}>{y}</option>)}
+      </select>
+      <div className="demo-table-wrap"><table className="mild-table"><thead><tr><th>Demo Roll No.</th><th>Student</th><th>Branch</th><th>Year</th><th>Semester</th></tr></thead><tbody>
+        {students.map(s => <tr key={s.roll_no}><td>{s.roll_no}</td><td>{s.name}</td><td>{s.branch}</td><td>{s.current_year}</td><td>{s.current_sem}</td></tr>)}
+      </tbody></table></div>
+      <p className="demo-help">Try: DEMO24CSE001, DEMO23CSE014, DEMO22ECE008 or DEMO21CSE022.</p>
+    </div>
+  </main>;
 }
-
 export default Student;
