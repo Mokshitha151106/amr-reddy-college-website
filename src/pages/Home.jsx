@@ -14,10 +14,6 @@ function Home() {
 
   return (
     <main className="main">
-      <h2 className="section-heading">
-        Welcome to Atluri Mallikarjuna Reddy Memorial College of Engineering and Technology
-      </h2>
-
       <p style={{ textAlign: "center", fontSize: "18px", maxWidth: "850px", margin: "0 auto 30px" }}>
         Established under A.M. Reddy Educational Society, we offer Engineering, Polytechnic (Diploma),
         and Pharmacy programs with modern labs, experienced faculty, and vibrant campus life.
@@ -65,6 +61,7 @@ function Home() {
             <tr><td className="mild-role">Library:</td><td>Digital and reference library with e-resources</td></tr>
             <tr><td className="mild-role">Sports:</td><td>Cricket, Throwball, Volleyball, and more</td></tr>
             <tr><td className="mild-role">Campus Life:</td><td>Cultural festivals, events, and student clubs</td></tr>
+            <tr><td className="mild-role">Bus Transportation:</td><td>College transportation facility for students. Contact the college office for route and availability details.</td></tr>
           </tbody>
         </table>
 
