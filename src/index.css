@@ -853,3 +853,44 @@ table {
 :root[data-theme="light"] .updates-text{color:#334155}
 :root[data-theme="light"] .autonomous-badge-large{background:#f3d47a;color:#392700!important;box-shadow:none}
 @media(max-width:760px){.side-navigation{left:8px;top:auto;bottom:82px;transform:none;width:48px;padding:7px 5px;gap:8px;border-radius:15px}.side-contact-icons{gap:7px}.side-icon-link,.side-menu-toggle,.side-theme-toggle{width:38px;height:38px;font-size:19px}.side-menu-links{left:54px;top:auto;bottom:0;transform:none;width:min(190px,calc(100vw - 82px));max-height:65vh}}
+
+
+/* Compact the fixed contact rail on phones so it covers less page content. */
+@media (max-width: 760px) {
+  .side-navigation {
+    left: 4px;
+    bottom: 72px;
+    width: 38px;
+    padding: 5px 3px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .side-contact-icons {
+    gap: 5px;
+  }
+
+  .side-icon-link,
+  .side-menu-toggle,
+  .side-theme-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    border-radius: 50%;
+  }
+
+  .side-menu-toggle,
+  .side-theme-toggle {
+    border-radius: 9px;
+  }
+
+  .side-menu-toggle .menu-toggle-label,
+  .side-theme-toggle span:last-child {
+    font-size: 7px;
+  }
+
+  .side-menu-links {
+    left: 44px;
+    width: min(180px, calc(100vw - 58px));
+  }
+}
