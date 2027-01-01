@@ -1,147 +1,36 @@
 import React, { useState } from "react";
 
+const initial = [
+  { id: "D-001", name: "Aarav Kumar", role: "Student", department: "CSE", year: "1st Year" },
+  { id: "D-002", name: "Ananya Rao", role: "Student", department: "CSE", year: "2nd Year" },
+  { id: "D-003", name: "Dr. Meera Demo", role: "Faculty", department: "ECE", year: "—" },
+  { id: "D-004", name: "Demo Office Admin", role: "Management", department: "Administration", year: "—" },
+];
 function Management() {
-  const [adminId, setAdminId] = useState("");
-  const [password, setPassword] = useState("");
-  const [loggedIn, setLoggedIn] = useState(false);
-  const [tab, setTab] = useState("fees");
-  const [receiptNo, setReceiptNo] = useState("");
-  const [roll, setRoll] = useState("");
-  const [receipt, setReceipt] = useState(null);
-
-  const handleLogin = () => {
-    if (!adminId.trim() || !password.trim()) return alert("Enter Management ID and Password");
-    setLoggedIn(true);
+  const [records, setRecords] = useState(initial);
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("Student");
+  const [department, setDepartment] = useState("CSE");
+  const [year, setYear] = useState("1st Year");
+  const [message, setMessage] = useState("");
+  const addRecord = () => {
+    if (!name.trim()) { setMessage("Enter a sample name to preview adding a record."); return; }
+    setRecords(current => [...current, { id: "D-"+String(current.length+1).padStart(3,"0"), name: name.trim(), role, department, year: role === "Student" ? year : "—" }]);
+    setName(""); setMessage("Demo record added on this screen only. Nothing has been sent to the college database.");
   };
-
-  const verifyReceipt = () => {
-    if (!receiptNo.trim() || !roll.trim()) return alert("Enter Receipt No. and Roll No.");
-    setReceipt({
-      receiptNo,
-      date: new Date().toLocaleDateString(),
-      roll: roll.toUpperCase(),
-      branch: "Engineering / Diploma / Pharmacy",
-      totalPaid: "As per College Fee Structure",
-      status: "VERIFIED ✅",
-    });
-  };
-
-  return (
-    <main className="main">
-      <h2 className="section-heading">Management ERP Portal</h2>
-
-      {!loggedIn ? (
-        <div className="portal-box">
-          <h3 style={{ color: "#ffd700", marginTop: 0 }}>🏛️ Management Login</h3>
-          <input
-            type="text"
-            placeholder="Management / Admin ID"
-            value={adminId}
-            onChange={(e) => setAdminId(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <br />
-          <button onClick={handleLogin}>Login to Management Portal</button>
-        </div>
-      ) : (
-        <div className="portal-box" style={{ textAlign: "left" }}>
-          <h3 style={{ color: "#00ff88", marginTop: 0, textAlign: "center" }}>
-            ✅ Management Dashboard — {adminId}
-          </h3>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center", margin: "12px 0" }}>
-            {["fees", "approvals", "updates", "reports"].map((t) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                style={{
-                  padding: "6px 14px",
-                  borderRadius: "16px",
-                  background: tab === t ? "#ffd700" : "rgba(255,215,0,0.15)",
-                  color: tab === t ? "#001026" : "#ffd700",
-                  border: "1px solid #ffd700",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                }}
-              >
-                {t.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
-          {tab === "fees" && (
-            <div className="portal-result">
-              <strong>🧾 Fee Receipt Verification</strong><br />
-              <input
-                type="text"
-                placeholder="Receipt No (e.g. AMR-2026-101)"
-                value={receiptNo}
-                onChange={(e) => setReceiptNo(e.target.value)}
-                style={{ width: "90%", margin: "6px 0" }}
-              />
-              <input
-                type="text"
-                placeholder="Student Roll No"
-                value={roll}
-                onChange={(e) => setRoll(e.target.value)}
-                style={{ width: "90%", margin: "6px 0" }}
-              />
-              <button onClick={verifyReceipt} style={{ marginTop: "8px" }}>
-                Verify Receipt
-              </button>
-
-              {receipt && (
-                <div style={{ marginTop: "12px" }}>
-                  <strong>Receipt No:</strong> {receipt.receiptNo}<br />
-                  <strong>Date:</strong> {receipt.date}<br />
-                  <strong>Roll No:</strong> {receipt.roll}<br />
-                  <strong>Branch:</strong> {receipt.branch}<br />
-                  <strong>Total Paid:</strong> {receipt.totalPaid}<br />
-                  <strong>Status:</strong> <span style={{ color: "#00ff88" }}>{receipt.status}</span>
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === "approvals" && (
-            <div className="portal-result">
-              <strong>Management Approvals:</strong><br />
-              • Scholarship / Fee Reimbursement Requests<br />
-              • Faculty Leave &amp; OD Approvals<br />
-              • Student Admissions &amp; Document Verification
-            </div>
-          )}
-
-          {tab === "updates" && (
-            <div className="portal-result">
-              <strong>Official College Updates:</strong><br />
-              • Fee Payment Deadlines<br />
-              • Faculty &amp; Student ERP Announcements<br />
-              • Sports &amp; Cultural Events Updates
-            </div>
-          )}
-
-          {tab === "reports" && (
-            <div className="portal-result">
-              <strong>ERP Reports:</strong><br />
-              • Engineering, Polytechnic &amp; Pharmacy Departments<br />
-              • Faculty Count, Student Strength &amp; Attendance<br />
-              • Fee Collection &amp; Scholarship Summary
-            </div>
-          )}
-
-          <button onClick={() => setLoggedIn(false)} style={{ marginTop: "18px" }}>
-            Logout
-          </button>
-        </div>
-      )}
-    </main>
-  );
+  return <main className="main"><h2 className="section-heading">Management ERP Portal</h2><div className="portal-box">
+    <div className="demo-banner">DEMO PREVIEW · Sample data only · Official access requires college authorisation</div>
+    <h3>🏛️ Management dashboard</h3>
+    <div className="demo-stat-grid"><div><strong>{records.filter(r=>r.role==="Student").length}</strong><span>Demo students</span></div><div><strong>{records.filter(r=>r.role==="Faculty").length}</strong><span>Demo faculty</span></div><div><strong>{records.filter(r=>r.role==="Management").length}</strong><span>Demo management</span></div></div>
+    <h3>Record management preview</h3><p>Add a sample student, faculty or management record to demonstrate how authorised updates could appear.</p>
+    <input value={name} onChange={e=>setName(e.target.value)} placeholder="Sample name"/>
+    <select value={role} onChange={e=>setRole(e.target.value)}><option>Student</option><option>Faculty</option><option>Management</option></select>
+    <input value={department} onChange={e=>setDepartment(e.target.value)} placeholder="Department"/>
+    {role==="Student" && <select value={year} onChange={e=>setYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select>}
+    <button onClick={addRecord}>Add demo record</button>
+    {message && <p className="demo-help" role="status">{message}</p>}
+    <div className="demo-table-wrap"><table className="mild-table"><thead><tr><th>Demo ID</th><th>Name</th><th>Role</th><th>Department</th><th>Year</th></tr></thead><tbody>{records.map(r=><tr key={r.id}><td>{r.id}</td><td>{r.name}</td><td>{r.role}</td><td>{r.department}</td><td>{r.year}</td></tr>)}</tbody></table></div>
+    <div className="portal-result"><strong>Proposed official workflow</strong><p>Management-authorised staff maintain the central records. Faculty updates assigned academic information. Students sign in to view only their own details. Approved changes then appear across the relevant portals.</p></div>
+  </div></main>;
 }
-
 export default Management;
