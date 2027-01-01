@@ -1066,3 +1066,13 @@ table {
  .demo-stat-grid>div{padding:9px 5px}
  .demo-stat-grid strong{font-size:18px}
 }
+
+
+/* Keep the college logo visible against the light theme. */
+:root[data-theme="light"] .logo-img {
+  background: #ffffff;
+  mix-blend-mode: normal;
+  padding: 5px;
+  box-sizing: border-box;
+  border-color: #c18a13;
+}
