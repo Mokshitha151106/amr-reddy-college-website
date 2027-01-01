@@ -1167,3 +1167,68 @@ table {
     min-height: 38px;
   }
 }
+
+
+/* Keep the quick-access controls on the left on every screen size. */
+@media (max-width: 760px) {
+  .side-navigation {
+    left: 5px;
+    right: auto;
+    top: 54%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 44px;
+    max-width: none;
+    padding: 6px 4px;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 14px;
+  }
+  .side-contact-icons {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .side-icon-link,
+  .side-menu-toggle,
+  .side-theme-toggle {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    font-size: 17px;
+  }
+  .side-icon-link svg { width: 19px; height: 19px; }
+  .side-menu-toggle .menu-toggle-label,
+  .side-theme-toggle span:last-child { font-size: 8px; }
+  .side-menu-links {
+    left: 53px;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: min(210px, calc(100vw - 68px));
+    max-height: 65vh;
+  }
+  /* Leave a clear gutter so the fixed icons never sit on top of page text. */
+  .main {
+    padding-left: 58px;
+    padding-right: 11px;
+  }
+  body { padding-bottom: 12px; }
+}
+
+@media (max-width: 360px) {
+  .side-navigation { left: 3px; width: 41px; padding: 5px 3px; }
+  .side-icon-link,
+  .side-menu-toggle,
+  .side-theme-toggle {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .main { padding-left: 53px; padding-right: 9px; }
+  .side-menu-links { left: 48px; width: calc(100vw - 58px); }
+}
