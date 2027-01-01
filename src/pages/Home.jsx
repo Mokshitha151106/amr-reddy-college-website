@@ -65,33 +65,10 @@ function Home() {
           </tbody>
         </table>
 
-        <section className="transport-section" aria-labelledby="transport-heading" style={{ margin: "36px auto", maxWidth: "900px", padding: "22px", borderRadius: "14px", background: "var(--card-bg, #f7f9fc)", border: "1px solid var(--border-color, #dce3eb)" }}>
-          <h2 className="section-heading" id="transport-heading">Bus Stand to College – Google Maps</h2>
-          <p style={{ textAlign: "center", margin: "0 auto 18px", maxWidth: "680px" }}>
-            Find directions from Narasaraopet Bus Stand to A.M. Reddy Memorial College of Engineering and Technology.
-          </p>
-          <div style={{ width: "100%", height: "360px", overflow: "hidden", borderRadius: "10px" }}>
-            <iframe
-              title="Google Maps directions from Narasaraopet Bus Stand to A.M. Reddy College"
-              src="https://www.google.com/maps?output=embed&saddr=Narasaraopet+Bus+Stand&daddr=A.M.+Reddy+Memorial+College+of+Engineering+and+Technology,+Narasaraopet"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-          <p style={{ textAlign: "center", margin: "18px 0 0" }}>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&origin=Narasaraopet%20Bus%20Stand&destination=A.M.%20Reddy%20Memorial%20College%20of%20Engineering%20and%20Technology%2C%20Narasaraopet&travelmode=driving"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: "inline-block", padding: "11px 20px", borderRadius: "8px", textDecoration: "none", fontWeight: 600, background: "var(--primary-color, #174ea6)", color: "#fff" }}
-            >
-              Open Directions in Google Maps
-            </a>
-          </p>
+        <section className="transport-notice" aria-label="Bus stand directions" style={{ margin: "28px auto", maxWidth: "850px", padding: "18px 22px", borderRadius: "12px", border: "1px solid var(--border-color, #dce3eb)", background: "var(--card-bg, #f7f9fc)", textAlign: "center" }}>
+          <h3 style={{ marginTop: 0 }}>🚌 Visiting our campus?</h3>
+          <p>Google Maps directions from Narasaraopet Bus Stand to the college are available on our Contact page.</p>
+          <a href="/contact#bus-stand-directions" style={{ display: "inline-block", padding: "10px 18px", borderRadius: "8px", textDecoration: "none", fontWeight: 600, background: "var(--primary-color, #174ea6)", color: "#fff" }}>View Bus Stand Directions</a>
         </section>
 
         <h2 className="section-heading">Quick Stats</h2>
