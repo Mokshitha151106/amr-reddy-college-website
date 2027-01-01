@@ -824,3 +824,32 @@ table {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Left rail: circular contact icons, then the menu below */
+.side-navigation{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:1100;display:flex;flex-direction:column;align-items:center;gap:12px;width:62px;padding:12px 8px;border:1px solid var(--theme-border);border-radius:18px;background:var(--theme-panel);box-shadow:0 8px 28px rgba(0,0,0,.25);backdrop-filter:blur(12px)}
+.side-contact-icons{display:flex;flex-direction:column;gap:10px}
+.side-icon-link,.side-menu-toggle,.side-theme-toggle{width:44px;height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--theme-heading);border-radius:50%;background:var(--theme-panel-solid);color:var(--theme-heading);text-decoration:none;font-size:23px;cursor:pointer}
+.side-icon-link.whatsapp-icon{color:#25d366;border-color:#25d366}
+.side-menu-toggle,.side-theme-toggle{flex-direction:column;gap:1px;border-radius:12px}
+.side-menu-toggle .menu-toggle-label,.side-theme-toggle span:last-child{font-size:9px;font-weight:700}
+.side-menu-links{display:none;position:absolute;left:72px;top:50%;transform:translateY(-50%);width:190px;max-height:75vh;overflow-y:auto;padding:10px;border:1px solid var(--theme-border);border-radius:14px;background:var(--theme-panel);box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.side-navigation-open .side-menu-links{display:flex;flex-direction:column}
+.side-menu-links a{color:var(--theme-heading);text-decoration:none;font-weight:650;padding:10px 12px;border-radius:8px}
+.side-menu-links a:hover{background:var(--theme-panel-solid)}
+/* Consistent theme colours across every major surface */
+:root[data-theme="dark"]{color-scheme:dark;--theme-bg:#061426;--theme-panel:rgba(7,24,46,.96);--theme-panel-solid:#0b1d35;--theme-text:#f4f7fb;--theme-muted:#c5d2e2;--theme-heading:#ffd45a;--theme-accent:#67e8f9;--theme-border:rgba(255,212,90,.34)}
+:root[data-theme="light"]{color-scheme:light;--theme-bg:#f3f6fb;--theme-panel:rgba(255,255,255,.97);--theme-panel-solid:#fff;--theme-text:#182438;--theme-muted:#475569;--theme-heading:#815500;--theme-accent:#075985;--theme-border:rgba(129,85,0,.25)}
+:root[data-theme] body{background:var(--theme-bg);color:var(--theme-text)}
+:root[data-theme="dark"] body::before{background-image:linear-gradient(rgba(3,12,27,.84),rgba(3,12,27,.9)),url("/images/college_background.jpg");background-size:cover;background-position:center}
+:root[data-theme="light"] body::before{background-image:linear-gradient(rgba(245,248,253,.92),rgba(245,248,253,.95)),url("/images/college_background.jpg");background-size:cover;background-position:center}
+:root[data-theme] .navbar,:root[data-theme] .portal-box,:root[data-theme] .chatbox,:root[data-theme] .mild-table{background:var(--theme-panel);color:var(--theme-text);border-color:var(--theme-border)}
+:root[data-theme] .navbar a,:root[data-theme] .college-title,:root[data-theme] .section-heading,:root[data-theme] .chatbox h4{color:var(--theme-heading)}
+:root[data-theme] .subtitle,:root[data-theme] .footer,:root[data-theme] .card p{color:var(--theme-muted)}
+:root[data-theme] .card h3,:root[data-theme] .card strong,:root[data-theme] .mild-role,:root[data-theme] .chat-reply{color:var(--theme-accent)}
+:root[data-theme] .portal-box input,:root[data-theme] .portal-box select,:root[data-theme] .portal-box textarea{background:var(--theme-panel-solid);color:var(--theme-text);border-color:var(--theme-border)}
+:root[data-theme="dark"] .updates-bar{background:#071a31;color:#f4f7fb;border-color:#ffd45a}
+:root[data-theme="light"] .updates-bar{background:#fff3c4;color:#182438;border-color:#b98516}
+:root[data-theme="dark"] .updates-text{color:#dce8f5}
+:root[data-theme="light"] .updates-text{color:#334155}
+:root[data-theme="light"] .autonomous-badge-large{background:#f3d47a;color:#392700!important;box-shadow:none}
+@media(max-width:760px){.side-navigation{left:8px;top:auto;bottom:82px;transform:none;width:48px;padding:7px 5px;gap:8px;border-radius:15px}.side-contact-icons{gap:7px}.side-icon-link,.side-menu-toggle,.side-theme-toggle{width:38px;height:38px;font-size:19px}.side-menu-links{left:54px;top:auto;bottom:0;transform:none;width:min(190px,calc(100vw - 82px));max-height:65vh}}
