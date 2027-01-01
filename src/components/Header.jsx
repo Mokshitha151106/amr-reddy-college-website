@@ -13,7 +13,7 @@ function Header() {
   useEffect(() => {
     const el = titleRef.current;
     if (!el) return;
-    const fullText = "Atluri Mastan Reddy Educational Society";
+    const fullText = "Welcome to Atluri Mastan Reddy Educational Society";
     el.textContent = "";
     let i = 0;
     const id = setInterval(() => {
