@@ -1076,3 +1076,94 @@ table {
   box-sizing: border-box;
   border-color: #c18a13;
 }
+
+
+/* Responsive quick-access dock: comfortable targets without hiding page content. */
+.side-navigation {
+  width: 58px;
+  padding: 10px 7px;
+  gap: 10px;
+}
+.side-contact-icons { gap: 8px; }
+.side-icon-link,
+.side-menu-toggle,
+.side-theme-toggle {
+  width: 42px;
+  height: 42px;
+  font-size: 19px;
+}
+.side-icon-link svg { width: 21px; height: 21px; }
+.side-menu-toggle .menu-toggle-label,
+.side-theme-toggle span:last-child { font-size: 9px; }
+.side-menu-links { left: 68px; }
+
+@media (min-width: 761px) {
+  .main { padding-left: 82px; }
+}
+
+@media (max-width: 760px) {
+  /* A horizontal dock is easier to reach and does not sit over the left text edge. */
+  .side-navigation {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: auto;
+    max-width: calc(100vw - 92px);
+    padding: 7px 10px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 18px;
+  }
+  .side-contact-icons {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .side-icon-link,
+  .side-menu-toggle,
+  .side-theme-toggle {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 19px;
+  }
+  .side-menu-toggle,
+  .side-theme-toggle { gap: 0; }
+  .side-menu-toggle .menu-toggle-label,
+  .side-theme-toggle span:last-child { font-size: 8px; }
+  .side-menu-links {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: calc(100% + 9px);
+    transform: translateX(-50%);
+    width: min(240px, calc(100vw - 36px));
+    max-height: min(60vh, 420px);
+    box-sizing: border-box;
+  }
+  /* Reserve space for the dock and the separate chatbot button. */
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .chatbot-wrapper {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 360px) {
+  .side-navigation { gap: 5px; padding: 6px 7px; }
+  .side-contact-icons { gap: 5px; }
+  .side-icon-link,
+  .side-menu-toggle,
+  .side-theme-toggle {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
