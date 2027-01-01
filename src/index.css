@@ -894,3 +894,144 @@ table {
     width: min(180px, calc(100vw - 58px));
   }
 }
+
+
+/* Refined, joyful colour palettes with readable text in both themes. */
+:root[data-theme="dark"] {
+  --theme-bg: #071426;
+  --theme-panel: rgba(12, 31, 55, 0.97);
+  --theme-panel-solid: #102743;
+  --theme-text: #f5f8ff;
+  --theme-muted: #cbd8e8;
+  --theme-heading: #ffda70;
+  --theme-accent: #7ce8e5;
+  --theme-border: rgba(255, 218, 112, 0.32);
+  --theme-link: #9bd8ff;
+  --theme-button-bg: #ffda70;
+  --theme-button-text: #172238;
+}
+:root[data-theme="light"] {
+  --theme-bg: #f7f8fc;
+  --theme-panel: rgba(255, 255, 255, 0.98);
+  --theme-panel-solid: #ffffff;
+  --theme-text: #202b3c;
+  --theme-muted: #46566d;
+  --theme-heading: #704b00;
+  --theme-accent: #086b72;
+  --theme-border: rgba(112, 75, 0, 0.22);
+  --theme-link: #155e9a;
+  --theme-button-bg: #176b70;
+  --theme-button-text: #ffffff;
+}
+:root[data-theme] body,
+:root[data-theme] .main,
+:root[data-theme] .portal-box,
+:root[data-theme] .portal-result,
+:root[data-theme] .mild-table,
+:root[data-theme] .chatbox,
+:root[data-theme] .chat-reply,
+:root[data-theme] .footer {
+  color: var(--theme-text);
+}
+:root[data-theme] .navbar a,
+:root[data-theme] .side-menu-links a,
+:root[data-theme] .transport-notice a {
+  color: var(--theme-link);
+}
+:root[data-theme] .section-heading {
+  color: var(--theme-heading);
+  text-shadow: none;
+}
+:root[data-theme] .card h3,
+:root[data-theme] .card strong,
+:root[data-theme] .mild-role,
+:root[data-theme] .portal-box table th,
+:root[data-theme] .chat-reply {
+  color: var(--theme-accent);
+}
+:root[data-theme] .card p,
+:root[data-theme] .main > p,
+:root[data-theme] .center-table-section p {
+  color: var(--theme-muted);
+}
+:root[data-theme] .navbar,
+:root[data-theme] .portal-box,
+:root[data-theme] .chatbox,
+:root[data-theme] .mild-table,
+:root[data-theme] .transport-notice,
+:root[data-theme] .sidebar-drawer {
+  background-color: var(--theme-panel);
+  border-color: var(--theme-border);
+}
+:root[data-theme] .portal-box button,
+:root[data-theme] .transport-notice a {
+  background: var(--theme-button-bg);
+  color: var(--theme-button-text);
+}
+:root[data-theme] .portal-box input,
+:root[data-theme] .portal-box select,
+:root[data-theme] .portal-box textarea {
+  background: var(--theme-panel-solid);
+  color: var(--theme-text);
+  border-color: var(--theme-border);
+}
+:root[data-theme] .portal-box input::placeholder,
+:root[data-theme] .portal-box textarea::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+:root[data-theme] .updates-text {
+  color: var(--theme-text);
+}
+:root[data-theme] .updates-bar {
+  color: var(--theme-text);
+  border-bottom-color: var(--theme-border);
+}
+:root[data-theme] .autonomous-badge-large {
+  background: var(--theme-button-bg);
+  color: var(--theme-button-text) !important;
+  box-shadow: none;
+}
+:root[data-theme] .chatbox button {
+  color: var(--theme-link);
+  background: var(--theme-panel-solid);
+  border-color: var(--theme-border);
+}
+:root[data-theme] .side-navigation {
+  background: var(--theme-panel);
+  border-color: var(--theme-border);
+}
+:root[data-theme] .side-icon-link,
+:root[data-theme] .side-menu-toggle,
+:root[data-theme] .side-theme-toggle {
+  color: var(--theme-heading);
+  border-color: var(--theme-border);
+  background: var(--theme-panel-solid);
+}
+:root[data-theme="light"] .college-title {
+  animation: none;
+  text-shadow: none;
+}
+:root[data-theme="light"] .logo-img,
+:root[data-theme="light"] .card img {
+  box-shadow: 0 3px 12px rgba(30, 45, 65, 0.14);
+  animation: none;
+  border-color: #d6a83f;
+}
+:root[data-theme] .section-heading::before {
+  content: "✦";
+  display: inline-block;
+  margin-right: 9px;
+  font-family: Arial, sans-serif;
+  font-size: 0.62em;
+  vertical-align: 0.12em;
+  color: var(--theme-accent);
+}
+:root[data-theme] a:focus-visible,
+:root[data-theme] button:focus-visible,
+:root[data-theme] input:focus-visible,
+:root[data-theme] select:focus-visible,
+:root[data-theme] textarea:focus-visible {
+  outline: 3px solid var(--theme-accent);
+  outline-offset: 3px;
+}
