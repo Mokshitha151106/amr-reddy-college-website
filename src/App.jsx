@@ -95,6 +95,13 @@ function App() {
 
       <Header />
 
+      <aside className="contact-rail" aria-label="College contact shortcuts">
+        <div className="contact-rail-title">CONTACT</div>
+        <a className="contact-rail-link call" href="tel:+919550254554" aria-label="Call college admissions and general enquiry">☎ <span>Call</span></a>
+        <a className="contact-rail-link whatsapp" href="https://wa.me/919550254554" target="_blank" rel="noreferrer" aria-label="Open WhatsApp chat with college enquiry number">◉ <span>WhatsApp</span></a>
+        <a className="contact-rail-number" href="tel:+919550254554">+91 95502 54554</a>
+      </aside>
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

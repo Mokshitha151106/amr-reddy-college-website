@@ -83,6 +83,18 @@ function Home() {
           Students are placed in IT, core engineering, healthcare, and pharmaceutical companies across India.
         </p>
 
+        <section className="memories-section" aria-labelledby="memories-heading">
+          <p className="memories-eyebrow">LIFE • LEARNING • CELEBRATIONS</p>
+          <h2 className="section-heading" id="memories-heading">College Memories</h2>
+          <p className="memories-intro">A glimpse of the moments that make campus life special — celebrations, friendships, sports and shared achievements.</p>
+          <div className="memories-grid">
+            <figure className="memory-card memory-featured"><img src="/images/event_annualday.jpg" alt="Annual day celebration at the college" /><figcaption><strong>Annual Day</strong><span>Celebrating talent and togetherness</span></figcaption></figure>
+            <figure className="memory-card"><img src="/images/event_fresher.jpg" alt="Freshers celebration at the college" /><figcaption><strong>Freshers</strong><span>New beginnings and new friendships</span></figcaption></figure>
+            <figure className="memory-card"><img src="/images/event_sankranti.jpg" alt="Sankranti celebration at the college" /><figcaption><strong>Festivals</strong><span>Traditions and campus joy</span></figcaption></figure>
+            <figure className="memory-card"><img src="/images/sports_cricket.jpg" alt="College cricket sports activity" /><figcaption><strong>Sports</strong><span>Team spirit in action</span></figcaption></figure>
+          </div>
+        </section>
+
         <h2 className="section-heading">Quick Contact</h2>
         <p style={{ textAlign: "center", fontSize: "16px" }}>
           Phone: 08647-247190 | Email: principal.amreddyengineering@gmail.com
